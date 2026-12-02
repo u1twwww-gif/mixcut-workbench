@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在本机管理素材、编排镜头并批量生成混剪视频。">
+  <title>混剪工坊 · 本机批量视频创作</title>
+  <link rel="stylesheet" href="/style.css?v=rounded-whitebox">
+  <script defer src="/app.js?v=casey-offline-voice"></script>
+</head>
+<body>
+  <div class="shell">
+    <nav class="rail" aria-label="主导航">
+      <a href="#tasks" class="brand" aria-label="混剪工坊"><i></i><i></i><i></i><i></i></a>
+      <button class="rail-item active" data-nav="tasks"><span data-icon="scissors"></span><small>创作</small></button>
+      <button class="rail-item" data-nav="assets"><span data-icon="layers"></span><small>素材</small></button>
+      <button class="rail-item" data-nav="help"><span data-icon="help"></span><small>指南</small></button>
+      <button class="rail-item" data-nav="settings"><span data-icon="panel"></span><small>AI API</small></button>
+      <div class="rail-bottom"><span class="local-dot" title="仅本机访问"></span><small>LOCAL</small><div class="avatar">M</div></div>
+    </nav>
+    <aside class="sidebar">
+      <div class="sidebar-title">创作<span class="muted" data-icon="panel"></span></div>
+      <button class="button primary new-task"><span data-icon="plus"></span>开启新任务</button>
+      <div class="nav-heading">视频工作台</div>
+      <button class="side-link selected" data-nav="tasks"><span class="side-icon" data-icon="scissors"></span><span><strong>批量混剪</strong><small>多素材组合，快速批量成片</small></span></button>
+      <button class="side-link" data-nav="assets"><span class="side-icon" data-icon="layers"></span><span><strong>本地素材库</strong><small>视频、图片、音频与字幕</small></span></button>
+      <div class="sidebar-note"><span class="tiny-tag">本机运行</span><p>素材与成片保存在电脑中。<br>无需登录，直接开始创作。</p><div id="engine-status" class="engine-status">正在检查渲染引擎…</div></div>
+      <button class="side-link" data-nav="settings"><span class="side-icon" data-icon="panel"></span><span><strong>AI API 设置</strong><small>视觉模型与接口连接</small></span></button>
+      <div class="sidebar-footer">混剪工坊 <span>v1.5</span></div>
+    </aside>
+    <main id="main" tabindex="-1"><div class="loading">正在连接本地工作台…</div></main>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+  <dialog id="new-dialog">
+    <form id="new-form">
+      <div class="dialog-heading"><h2>创建混剪任务</h2><button type="button" class="icon-button close-dialog" aria-label="关闭">×</button></div>
+      <p class="muted">给这次创作取个名字，接着添加素材与组合规则。</p>
+      <label class="field">任务名称<input id="new-name" maxlength="100" placeholder="例如：秋日新品 · 第一批" required autocomplete="off"></label>
+      <div class="dialog-footer"><button type="button" class="button close-dialog">取消</button><button class="button primary">创建任务<span data-icon="arrow"></span></button></div>
+    </form>
+  </dialog>
+  <dialog id="preview-dialog"><div class="dialog-heading"><h2 id="preview-title">素材预览</h2><button class="icon-button close-preview" aria-label="关闭">×</button></div><div id="preview-content"></div></dialog>
+</body>
+</html>

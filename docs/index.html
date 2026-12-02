@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="混剪工坊，本机视频批量剪辑、AI 分镜、逐镜头节奏与旁白字幕工作台。">
+<title>MixCut Workbench · 混剪工坊</title>
+<style>
+:root{--bg:#0c0e18;--panel:#151825;--ink:#f4efff;--muted:#b2a9c3;--lav:#c3adfc;--line:#312b40;--mint:#a7e8d3}*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+a{color:inherit}header,main,footer{max-width:1220px;margin:auto;padding-inline:30px}
+header{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:26px;border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;gap:13px;font-size:13px;font-weight:750;letter-spacing:.1em}.mark{width:31px;height:31px;background:#ba9df1;color:#151025;border-radius:9px;display:grid;place-items:center}
+nav{display:flex;gap:23px;font-size:13px;color:var(--muted)}nav a{text-decoration:none}
+.hero{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:42px;padding:70px 0 54px}
+.eyebrow{color:var(--lav);font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.17em}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(43px,5.9vw,83px);letter-spacing:-.085em;margin:14px 0 24px;line-height:1.04}
+h1 span{color:var(--lav);display:block}.hero p,.note{color:var(--muted);max-width:48ch}
+.actions{display:flex;gap:12px;margin-top:29px;flex-wrap:wrap}.button{border-radius:11px;text-decoration:none;padding:11px 17px;font-weight:680;font-size:14px;border:1px solid #47385b}
+.button.primary{background:var(--lav);color:#161021;border-color:var(--lav)}.button:hover,nav a:hover{filter:brightness(1.16)}
+.stage{position:relative;background:radial-gradient(ellipse at 80% 8%,#3e2b65,#191927 66%);border:1px solid #494063;border-radius:25px;padding:23px;box-shadow:0 12px 75px #27194b77;overflow:hidden}
+.stage img{width:100%;border:1px solid #3e3557;display:block;border-radius:12px}
+.timeline{display:flex;gap:6px;margin-top:17px}.timeline span{padding:8px;font:11px ui-monospace,monospace;border-radius:6px;background:#533d80;min-width:0;white-space:nowrap}.timeline span:nth-child(2){background:#66435b}.timeline span:nth-child(4){background:#35576a}
+.capt{color:#d3c8df;font:11px ui-monospace,monospace;letter-spacing:.09em;margin:12px 0 0}
+section.guided{padding-top:54px;border-top:1px solid var(--line);margin-bottom:52px}
+h2{font-size:clamp(25px,3vw,38px);line-height:1.18;margin:11px 0 26px;letter-spacing:-.03em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:23px}.card b{color:var(--mint);font:12px ui-monospace,monospace}.card h3{margin:12px 0 7px}.card p{font-size:14px;color:var(--muted);margin:0}
+.install{grid-template-columns:1.1fr 1fr;align-items:center;gap:32px}.install pre{background:#151827;border:1px solid var(--line);border-radius:14px;padding:20px;overflow:auto;color:var(--mint);margin:0}
+footer{border-top:1px solid var(--line);color:var(--muted);padding-block:24px;font-size:13px}
+@media(max-width:780px){header,main,footer{padding-inline:18px}header{gap:12px}nav{gap:12px}.hero{grid-template-columns:1fr;padding-top:46px}.grid,.install{grid-template-columns:1fr}.stage{padding:14px}}
+</style>
+<header><div class="logo"><span class="mark">M</span>MIXCUT WORKBENCH</div><nav aria-label="页面目录"><a href="#features">功能</a><a href="#start">启动</a></nav></header>
+<main>
+<section class="hero">
+<div><div class="eyebrow">DESKTOP EDITING · LOCAL WORKFLOW</div>
+<h1>批量排剪，<span>节奏自己定。</span></h1>
+<p>从每个任务的素材池到每一帧的切点。混剪工坊把短视频分镜、连续旁白、字幕和审片放在同一个本机工作台。</p>
+<div class="actions"><a class="button primary" href="#start">本机快速开始</a><a class="button" href="https://github.com/u1twwww-gif/mixcut-workbench">查看 GitHub 项目 ↗</a></div>
+</div>
+<aside class="stage" aria-label="工作台演示">
+<img src="assets/workbench.png" alt="以虚构产品和合成素材启动的混剪工坊">
+<div class="timeline" aria-hidden="true"><span style="flex:1">01 · HOOK</span><span style="flex:1.9">02 · DEMO</span><span style="flex:1.1">03 · DETAIL</span><span style="flex:1">04 · END</span></div>
+<div class="capt">CAPTURED INTERFACE  /  SYNTHETIC DEMO ASSETS</div>
+</aside>
+</section>
+<section class="guided" id="features"><span class="eyebrow">THE WORKFLOW</span><h2>批量，不等于每条片都一样。</h2>
+<div class="grid"><article class="card"><b>01 / ORGANIZE</b><h3>新建任务，素材不串场</h3><p>把当前产品的视频、图片、字幕和配乐放进独立任务，批量成片只从勾选素材中选镜。</p></article>
+<article class="card"><b>02 / DIRECT</b><h3>逐镜头控制节奏</h3><p>可以让关键动作完整播完，再利落硬切。手动指定镜头时长，其他镜头自动分配剩余时间。</p></article>
+<article class="card"><b>03 / EXPORT</b><h3>有声成片，逐条审阅</h3><p>旁白、配乐与字幕合在 MP4 中。按版本预览、读镜头清单，或批量下载。</p></article></div></section>
+<section class="guided" id="start"><span class="eyebrow">QUICK START</span><h2>无需云账号，先跑通第一条。</h2><div class="grid install">
+<div><p class="note">Windows 10/11、Python 3.10+、FFmpeg 与 FFprobe。手动组合与渲染在本机；远程视觉和联网配音可选，另需自备服务。</p><a href="https://github.com/u1twwww-gif/mixcut-workbench#快速开始">查看仓库使用说明 ↗</a></div>
+<pre><code>python --version
+ffmpeg -version
+ffprobe -version
+python server.py</code></pre></div></section>
+</main>
+<footer>混剪工坊 · MixCut Workbench — 演示图使用合成素材。源码不包含用户项目、媒体、密钥或模型权重。</footer>
+</html>
