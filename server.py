@@ -701,6 +701,8 @@ class Handler(BaseHTTPRequestHandler):
                     archive.unlink(missing_ok=True)
             elif path in ('/', '/index.html', '/app.js', '/style.css'):
                 self.serve_file(ROOT/'static'/('index.html' if path == '/' else path[1:]))
+            elif path == '/voice-demo/Casey-preview.mp3':
+                self.serve_file(ROOT/'voice-demo'/'Casey-preview.mp3', 'Casey-preview.mp3' if 'download' in query else None)
             elif path.startswith('/audition/'):
                 audition = (ROOT/'voice-audition').resolve()
                 target = (audition/path[len('/audition/'):]).resolve()

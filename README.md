@@ -8,6 +8,7 @@
 一个 Windows 优先的本机短视频工作台：按任务管理素材，预览和调整分镜，再一起导出 MP4、旁白和字幕。</p>
 
 <p align="center">
+  <a href="https://github.com/u1twwww-gif/mixcut-workbench/archive/refs/heads/main.zip"><strong>下载 Windows 一键版</strong></a> ·
   <a href="#快速开始">快速开始</a> ·
   <a href="#工作流程">工作流程</a> ·
   <a href="docs/guide.md">详细指南</a> ·
@@ -39,6 +40,8 @@
 - **批量审片**：逐条预览成片、查看镜头清单、标记审片状态，或打包下载 MP4。
 
 ## 快速开始
+
+**Windows 一键版**：解压后双击 **Setup-and-Start.cmd**。它会准备所需工具和联网配音依赖；选装 Casey 时，会在用户自行确认上游条款后下载 IndexTTS2 和权重。包内有可直接播放的 Casey 合成试听，[查看完整安装说明](docs/one-click.md)。
 
 **Windows 10/11** · **Python 3.10+** · **FFmpeg 和 FFprobe 均在 PATH**。需要可用的 H.264/AAC 编码和字幕相关滤镜。核心服务使用 Python 标准库，不需要 Node.js。
 

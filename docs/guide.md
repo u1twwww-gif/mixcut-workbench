@@ -2,6 +2,8 @@
 
 ## 1. 先跑通本地剪辑
 
+第一次安装建议双击 **Setup-and-Start.cmd**，详见 [Windows 一键安装](one-click.md)。以下手动步骤适合已有 Python 和 FFmpeg 的用户。
+
 安装 Python 3.10+ 与 FFmpeg，将 `ffmpeg` 和 `ffprobe` 加入 PATH。解压源码后，在源码目录运行 `python server.py`。打开日志给出的本机地址，通常为 `http://127.0.0.1:8765`。
 
 新建任务，导入两段短视频作为测试。把组合方式切为「手动顺序组合」，设成 1 条、10 秒。在素材卡片上为两个视频设置片中（默认），点击生成。此流程无需注册账号或准备 API 密钥。
@@ -28,7 +30,7 @@
 | --- | --- | --- |
 | 导入已有旁白 | 上传合法使用的 WAV / MP3 等音频，在任务中选对应音轨 | 不离开本机 |
 | 内置联网音色 | 在源码目录运行下列安装命令，重启服务；可选 Ava / Andrew / Brian，匈牙利语另有选单 | 选用时仅发送配音文案，服务可用性以实际为准 |
-| Casey 本机兼容项 | 已单独安装 IndexTTS2 时，在启动前配置其路径，并准备经授权的参考文件 | 复用已安装的本机模型；本仓库不附带 Casey 参考音频或权重 |
+| Casey 本机音色 | 一键安装可选 IndexTTS2，自动使用随包提供的原创合成参考音频 | 完成官方模型下载后在本机处理；本仓库不附带权重 |
 | 字幕 | 导入 SRT，可选白底圆角、黄底、逐词显色等风格 | 合成由本机 FFmpeg 完成 |
 
 ```powershell
@@ -39,7 +41,7 @@ python -m pip install --target online-runtime -r requirements-online.txt
 
 ### 已有 IndexTTS2 时
 
-仅用于已安装并能独立运行的环境。把持有使用权的参考 WAV 放到 `models/cloned-voices/Casey.wav`，再在同一终端设置 `MIXCUT_INDEXTTS_DIR` 为 IndexTTS2 项目目录；非默认虚拟环境可同时设置 `MIXCUT_INDEXTTS_PYTHON` 为解释器完整路径。参考文件决定实际音色；文件名不是公共 Casey 音色的下载地址。重启后选择该本机音色。首次加载速度与本机硬件有关；用短稿预检，固定同稿优先复用语音缓存。
+此方式仅用于已安装并能独立运行的环境。可复制随包的原创样例，或将自己有权使用的参考 WAV 放到 `models/cloned-voices/Casey.wav`。在同一终端设置 `MIXCUT_INDEXTTS_DIR` 为 IndexTTS2 项目目录；非默认虚拟环境可同时设置 `MIXCUT_INDEXTTS_PYTHON` 为解释器完整路径。参考文件决定实际音色。重启后选择该本机音色；首次加载速度取决于硬件。
 
 ## 4. 常见问题
 

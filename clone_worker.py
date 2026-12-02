@@ -21,6 +21,9 @@ if not root_override:
 ROOT=Path(root_override).resolve()
 if not (ROOT/'checkpoints'/'config.yaml').is_file():
     raise SystemExit('IndexTTS2 checkpoints are missing.')
+if (ROOT/'.mixcut-ready-v2').is_file():
+    os.environ['HF_HUB_OFFLINE']='1'
+    os.environ['TRANSFORMERS_OFFLINE']='1'
 sys.path.insert(0, str(ROOT))
 os.chdir(ROOT)
 
@@ -32,7 +35,7 @@ def engine():
     if _engine is None:
         from indextts.infer_v2 import IndexTTS2
         _engine = IndexTTS2(cfg_path=str(ROOT / 'checkpoints' / 'config.yaml'),
-                            model_dir=str(ROOT / 'checkpoints'), use_fp16=True)
+                            model_dir=str(ROOT / 'checkpoints'), use_fp16=True,use_cuda_kernel=False)
     return _engine
 
 
